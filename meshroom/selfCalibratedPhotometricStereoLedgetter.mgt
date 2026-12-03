@@ -21,7 +21,12 @@
             "SfMTransfer": "2.2",
             "StructureFromMotion": "3.3"
         },
-        "template": true
+        "template": true,
+        "templateInfo": {
+            "label": "Self-Calibrated Photometric Stereo (LED-getter)",
+            "category": "Photometric Stereo",
+            "description": "From multi-view, multi-light images: camera poses and a proxy mesh by photogrammetry, self-calibration of the lights (LED-getter), then calibrated photometric stereo. Gives the normal and albedo maps of each viewpoint, ready for multi-view normal integration (RNb-NeuS2, Open-RNb)."
+        }
     },
     "graph": {
         "CameraInit_1": {
@@ -30,87 +35,117 @@
                 0,
                 0
             ],
-            "inputs": {}
+            "inputs": {},
+            "internalInputs": {
+                "comment": "Input images (multi-view, multi-light) and their camera metadata.",
+                "color": "#575963"
+            }
         },
         "DepthMapFilter_1": {
             "nodeType": "DepthMapFilter",
             "position": [
-                0,
+                2420,
                 0
             ],
             "inputs": {
                 "input": "{DepthMap_1.input}",
                 "depthMapsFolder": "{DepthMap_1.output}"
+            },
+            "internalInputs": {
+                "comment": "Keeps the depths that are consistent between views.",
+                "color": "#6B5B7B"
             }
         },
         "DepthMap_1": {
             "nodeType": "DepthMap",
             "position": [
-                0,
+                2200,
                 0
             ],
             "inputs": {
-                "input": "{IntrinsicsTransforming_1.output}",
+                "input": "{ExportImages_1.target}",
                 "imagesFolder": "{ExportImages_1.output}"
+            },
+            "internalInputs": {
+                "comment": "Depth map of each multi-view image.",
+                "color": "#6B5B7B"
             }
         },
         "ExportImages_1": {
             "nodeType": "ExportImages",
             "position": [
-                0,
+                1980,
                 0
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_1.input}",
                 "target": "{IntrinsicsTransforming_1.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ],
                 "outputFileType": "png"
+            },
+            "internalInputs": {
+                "label": "ExportMesh",
+                "comment": "Undistorted, masked images of the views of the proxy mesh, read by DepthMap.",
+                "color": "#6B5B7B"
             }
         },
         "ExportImages_2": {
             "nodeType": "ExportImages",
             "position": [
-                0,
-                0
+                1980,
+                320
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_2.input}",
                 "target": "{IntrinsicsTransforming_2.output}",
                 "masksFolders": [
-                    "{ImageSegmentationSam3_1.output}"
+                    "{FeatureExtraction_1.masksFolder}"
                 ]
+            },
+            "internalInputs": {
+                "label": "ExportPS",
+                "comment": "Undistorted, masked photometric stereo images, read by the photometric stereo node.",
+                "color": "#4F7566"
             }
         },
         "FeatureExtraction_1": {
             "nodeType": "FeatureExtraction",
             "position": [
-                0,
+                660,
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{ImageSegmentationSam3_1.input}",
                 "masksFolder": "{ImageSegmentationSam3_1.output}"
+            },
+            "internalInputs": {
+                "comment": "Features of each image (keypoints or AprilTags), used to align the cameras.",
+                "color": "#3E5C76"
             }
         },
         "FeatureExtraction_2": {
             "nodeType": "FeatureExtraction",
             "position": [
-                0,
-                0
+                440,
+                320
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
                 "describerTypes": [
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "comment": "Features of each image (keypoints or AprilTags), used to align the cameras.",
+                "color": "#3E5C76"
             }
         },
         "FeatureMatching_1": {
             "nodeType": "FeatureMatching",
             "position": [
-                0,
+                1100,
                 0
             ],
             "inputs": {
@@ -121,159 +156,219 @@
                     "dspsift",
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "comment": "Matches the features between the paired images.",
+                "color": "#3E5C76"
             }
         },
         "ImageMatching_1": {
             "nodeType": "ImageMatching",
             "position": [
-                0,
+                880,
                 0
             ],
             "inputs": {
-                "input": "{ImageProcessing_1.outSfMData}",
+                "input": "{FeatureExtraction_1.input}",
                 "featuresFolders": [
                     "{FeatureExtraction_1.output}",
                     "{FeatureExtraction_2.output}"
                 ]
+            },
+            "internalInputs": {
+                "comment": "Pairs of images likely to see the same part of the object.",
+                "color": "#3E5C76"
             }
         },
         "ImageProcessing_1": {
             "nodeType": "ImageProcessing",
             "position": [
-                0,
+                220,
                 0
             ],
             "inputs": {
                 "input": "{CameraInit_1.output}",
                 "extension": "exr"
+            },
+            "internalInputs": {
+                "comment": "Develops the input images to linear EXR for the next nodes.",
+                "color": "#575963"
             }
         },
         "ImageSegmentationSam3_1": {
             "nodeType": "ImageSegmentationSam3",
             "position": [
-                0,
+                440,
                 0
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
                 "prompt": "stone",
                 "extensionOut": "png"
+            },
+            "internalInputs": {
+                "comment": "Mask of the object in each image, from a text prompt (SAM 3).",
+                "color": "#575963"
             }
         },
         "IntrinsicsTransforming_1": {
             "nodeType": "IntrinsicsTransforming",
             "position": [
-                0,
+                1760,
                 0
             ],
             "inputs": {
                 "input": "{SfMTransfer_1.output}"
+            },
+            "internalInputs": {
+                "label": "UndistortMesh",
+                "comment": "Undistorted cameras of the views used for the proxy mesh (DepthMap, Meshing).",
+                "color": "#6B5B7B"
             }
         },
         "IntrinsicsTransforming_2": {
             "nodeType": "IntrinsicsTransforming",
             "position": [
-                0,
-                0
+                1760,
+                320
             ],
             "inputs": {
                 "input": "{SfMTransfer_2.output}"
+            },
+            "internalInputs": {
+                "label": "UndistortPS",
+                "comment": "Undistorted cameras of all the photometric stereo images (one per LED and per pose).",
+                "color": "#4F7566"
             }
         },
         "LedGetterLights_1": {
             "nodeType": "LedGetterLights",
             "position": [
-                0,
-                0
+                3080,
+                320
             ],
             "inputs": {
                 "inputSfm": "{ExportImages_2.outputSfMData}",
                 "inputMesh": "{MeshFiltering_1.outputMesh}",
                 "lightRig": true
+            },
+            "internalInputs": {
+                "comment": "Light self-calibration (LED-getter): position and intensity of each LED, from the images and the proxy mesh.",
+                "color": "#4F7566"
             }
         },
         "LedGetterPS_1": {
             "nodeType": "LedGetterPS",
             "position": [
-                0,
-                0
+                3300,
+                320
             ],
             "inputs": {
-                "inputSfm": "{ExportImages_2.outputSfMData}",
-                "inputMesh": "{MeshFiltering_1.outputMesh}",
+                "inputSfm": "{LedGetterLights_1.inputSfm}",
+                "inputMesh": "{LedGetterLights_1.inputMesh}",
                 "inputLights": "{LedGetterLights_1.outputFolder}"
+            },
+            "internalInputs": {
+                "comment": "Calibrated photometric stereo (LED-getter): normal and albedo maps of each pose.",
+                "color": "#4F7566"
             }
         },
         "MeshFiltering_1": {
             "nodeType": "MeshFiltering",
             "position": [
-                0,
+                2860,
                 0
             ],
             "inputs": {
                 "inputMesh": "{Meshing_1.outputMesh}"
+            },
+            "internalInputs": {
+                "comment": "Smooths the proxy mesh and removes its large triangles.",
+                "color": "#6B5B7B"
             }
         },
         "Meshing_1": {
             "nodeType": "Meshing",
             "position": [
-                0,
+                2640,
                 0
             ],
             "inputs": {
                 "input": "{DepthMapFilter_1.input}",
                 "depthMapsFolder": "{DepthMapFilter_1.output}"
+            },
+            "internalInputs": {
+                "comment": "Proxy mesh, fused from the depth maps.",
+                "color": "#6B5B7B"
             }
         },
         "SfMFilter_1": {
             "nodeType": "SfMFilter",
             "position": [
-                0,
-                0
+                1320,
+                -256
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
                 "expression": "contains(path, \"/MV/\")"
+            },
+            "internalInputs": {
+                "comment": "Selects the multi-view images, used for the proxy mesh.",
+                "color": "#6B5B7B"
             }
         },
         "SfMFilter_2": {
             "nodeType": "SfMFilter",
             "position": [
-                0,
-                0
+                1320,
+                320
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
                 "expression": "contains(path, \"/PS/\") and match(path, \"(?i)(all_leds|ambient)|/LIGHT\\.\") == False"
+            },
+            "internalInputs": {
+                "comment": "Selects the multi-light images, used for the photometric stereo.",
+                "color": "#4F7566"
             }
         },
         "SfMTransfer_1": {
             "nodeType": "SfMTransfer",
             "position": [
-                0,
+                1540,
                 0
             ],
             "inputs": {
                 "input": "{SfMFilter_1.outputSfMData_selected}",
                 "reference": "{StructureFromMotion_1.output}"
+            },
+            "internalInputs": {
+                "label": "PosesToMesh",
+                "comment": "Gives the multi-view images the poses computed by the structure from motion.",
+                "color": "#6B5B7B"
             }
         },
         "SfMTransfer_2": {
             "nodeType": "SfMTransfer",
             "position": [
-                0,
-                0
+                1540,
+                320
             ],
             "inputs": {
                 "input": "{SfMFilter_2.outputSfMData_selected}",
                 "reference": "{StructureFromMotion_1.output}",
                 "transferLandmarks": false
+            },
+            "internalInputs": {
+                "label": "PosesToPS",
+                "comment": "Gives each multi-light image the pose computed by the structure from motion for its viewpoint.",
+                "color": "#4F7566"
             }
         },
         "StructureFromMotion_1": {
             "nodeType": "StructureFromMotion",
             "position": [
-                0,
+                1320,
                 0
             ],
             "inputs": {
@@ -286,6 +381,10 @@
                     "dspsift",
                     "tag16h5"
                 ]
+            },
+            "internalInputs": {
+                "comment": "Camera poses and intrinsics, with a sparse point cloud.",
+                "color": "#3E5C76"
             }
         }
     }
