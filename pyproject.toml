@@ -1,6 +1,6 @@
 [project]
 name = "mrLedGetter"
-version = "1.0.3"
+version = "1.0.4"
 description = "Meshroom plugin for LED-getter self-calibrated near-light photometric stereo"
 readme = "README.md"
 license = {text = "MIT"}
@@ -18,6 +18,8 @@ dependencies = [
     # GPU JAX: sphericart-jax 1.0.8 requires jax>=0.6.0,<0.9.1; 0.9.0.1 is the latest release in that range
     # (Python >= 3.11, CUDA 12 wheels)
     "jax[cuda12]==0.9.0.1",
+    # nvidia-cudnn-cu12 9.29.0.40 (2026-12-02) ships a Windows wheel only: "uv sync" fails on Linux without this bound
+    "nvidia-cudnn-cu12<9.29",
     "optax",
     # LED-getter serialization of the fitted light functions (ledgetter exports)
     "flatbuffers",
