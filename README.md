@@ -74,9 +74,10 @@ export MESHROOM_PLUGINS_PATH=/path/to/plugins/mrLedGetter:$MESHROOM_PLUGINS_PATH
 
 ## Pipeline template
 
-`meshroom/selfCalibratedPhotometricStereoLedgetter.mgt` (*File > New Pipeline > Self Calibrated Photometric Stereo Ledgetter*) runs the structure-from-motion of AliceVision on all the
-images, segments the object with SAM 3, builds the proxy mesh from the multi-view images, exports the single-light images
-as linear EXR, then runs `LedGetterLights` and `LedGetterPS`.
+`meshroom/selfCalibratedPhotometricStereoLedgetter.mgt` (*File > New Pipeline > Self Calibrated Photometric Stereo
+Ledgetter*) runs the structure-from-motion of AliceVision on all the images, segments the object with SAM 3, builds the
+proxy mesh from the multi-view images, exports the single-light images as linear EXR, then runs `LedGetterLights` and
+`LedGetterPS`.
 
 It needs [mrSegmentation](https://github.com/meshroomHub/mrSegmentation) (node `ImageSegmentationSam3`), not in the plugin
 registry yet: install it by hand.
@@ -292,7 +293,7 @@ Updating or reinstalling the plugin from the plugin manager recreates `venv/`: r
 mrLedGetter/
 ├── meshroom/
 │   ├── config.json
-│   ├── selfCalibratedPhotometricStereoLedgetter.mgt            # pipeline template
+│   ├── selfCalibratedPhotometricStereoLedgetter.mgt  # pipeline template
 │   └── ledGetter/
 │       ├── LedGetterLights.py   # node: light calibration
 │       ├── LedGetterPS.py       # node: normals and albedo
