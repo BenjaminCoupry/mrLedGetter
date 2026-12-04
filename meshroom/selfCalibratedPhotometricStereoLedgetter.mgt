@@ -33,7 +33,7 @@
             "nodeType": "CameraInit",
             "position": [
                 0,
-                0
+                215
             ],
             "inputs": {},
             "internalInputs": {
@@ -44,7 +44,7 @@
         "DepthMapFilter_1": {
             "nodeType": "DepthMapFilter",
             "position": [
-                2420,
+                2200,
                 0
             ],
             "inputs": {
@@ -59,7 +59,7 @@
         "DepthMap_1": {
             "nodeType": "DepthMap",
             "position": [
-                2200,
+                2000,
                 0
             ],
             "inputs": {
@@ -74,7 +74,7 @@
         "ExportImages_1": {
             "nodeType": "ExportImages",
             "position": [
-                1980,
+                1800,
                 0
             ],
             "inputs": {
@@ -94,8 +94,8 @@
         "ExportImages_2": {
             "nodeType": "ExportImages",
             "position": [
-                1980,
-                320
+                1800,
+                190
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_2.input}",
@@ -113,8 +113,8 @@
         "FeatureExtraction_1": {
             "nodeType": "FeatureExtraction",
             "position": [
-                660,
-                0
+                600,
+                135
             ],
             "inputs": {
                 "input": "{ImageSegmentationSam3_1.input}",
@@ -128,8 +128,8 @@
         "FeatureExtraction_2": {
             "nodeType": "FeatureExtraction",
             "position": [
-                440,
-                320
+                600,
+                295
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
@@ -145,8 +145,8 @@
         "FeatureMatching_1": {
             "nodeType": "FeatureMatching",
             "position": [
-                1100,
-                0
+                1000,
+                295
             ],
             "inputs": {
                 "input": "{ImageMatching_1.input}",
@@ -165,8 +165,8 @@
         "ImageMatching_1": {
             "nodeType": "ImageMatching",
             "position": [
-                880,
-                0
+                800,
+                295
             ],
             "inputs": {
                 "input": "{FeatureExtraction_1.input}",
@@ -183,8 +183,8 @@
         "ImageProcessing_1": {
             "nodeType": "ImageProcessing",
             "position": [
-                220,
-                0
+                200,
+                215
             ],
             "inputs": {
                 "input": "{CameraInit_1.output}",
@@ -198,8 +198,8 @@
         "ImageSegmentationSam3_1": {
             "nodeType": "ImageSegmentationSam3",
             "position": [
-                440,
-                0
+                400,
+                135
             ],
             "inputs": {
                 "input": "{ImageProcessing_1.outSfMData}",
@@ -214,8 +214,8 @@
         "IntrinsicsTransforming_1": {
             "nodeType": "IntrinsicsTransforming",
             "position": [
-                1760,
-                0
+                1600,
+                45
             ],
             "inputs": {
                 "input": "{SfMTransfer_1.output}"
@@ -229,8 +229,8 @@
         "IntrinsicsTransforming_2": {
             "nodeType": "IntrinsicsTransforming",
             "position": [
-                1760,
-                320
+                1600,
+                365
             ],
             "inputs": {
                 "input": "{SfMTransfer_2.output}"
@@ -244,8 +244,8 @@
         "LedGetterLights_1": {
             "nodeType": "LedGetterLights",
             "position": [
-                3080,
-                320
+                2800,
+                100
             ],
             "inputs": {
                 "inputSfm": "{ExportImages_2.outputSfMData}",
@@ -260,8 +260,8 @@
         "LedGetterPS_1": {
             "nodeType": "LedGetterPS",
             "position": [
-                3300,
-                320
+                3000,
+                100
             ],
             "inputs": {
                 "inputSfm": "{LedGetterLights_1.inputSfm}",
@@ -276,7 +276,7 @@
         "MeshFiltering_1": {
             "nodeType": "MeshFiltering",
             "position": [
-                2860,
+                2600,
                 0
             ],
             "inputs": {
@@ -290,7 +290,7 @@
         "Meshing_1": {
             "nodeType": "Meshing",
             "position": [
-                2640,
+                2400,
                 0
             ],
             "inputs": {
@@ -305,8 +305,8 @@
         "SfMFilter_1": {
             "nodeType": "SfMFilter",
             "position": [
-                1320,
-                -256
+                1200,
+                45
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
@@ -320,8 +320,8 @@
         "SfMFilter_2": {
             "nodeType": "SfMFilter",
             "position": [
-                1320,
-                320
+                1200,
+                465
             ],
             "inputs": {
                 "inputFile": "{CameraInit_1.output}",
@@ -335,8 +335,8 @@
         "SfMTransfer_1": {
             "nodeType": "SfMTransfer",
             "position": [
-                1540,
-                0
+                1400,
+                45
             ],
             "inputs": {
                 "input": "{SfMFilter_1.outputSfMData_selected}",
@@ -351,8 +351,8 @@
         "SfMTransfer_2": {
             "nodeType": "SfMTransfer",
             "position": [
-                1540,
-                320
+                1400,
+                365
             ],
             "inputs": {
                 "input": "{SfMFilter_2.outputSfMData_selected}",
@@ -368,8 +368,8 @@
         "StructureFromMotion_1": {
             "nodeType": "StructureFromMotion",
             "position": [
-                1320,
-                0
+                1200,
+                295
             ],
             "inputs": {
                 "input": "{FeatureMatching_1.input}",
